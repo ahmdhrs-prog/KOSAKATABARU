@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Raka di Kebun Kakek - Video Animasi Kosakata Baru Kelas 3 SD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #e0f7fa 0%, #e8f5e9 50%, #f1f8e9 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Animasi Lingkungan & Alam */
+    @keyframes sunRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cloudMoveSlow {
+      0% { transform: translateX(-140px); }
+      100% { transform: translateX(1060px); }
+    }
+
+    @keyframes cloudMoveFast {
+      0% { transform: translateX(-180px); }
+      100% { transform: translateX(1080px); }
+    }
+
+    @keyframes butterflyFly {
+      0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+      25% { transform: translate(22px, -18px) rotate(6deg); }
+      50% { transform: translate(48px, -6px) rotate(-3deg); }
+      75% { transform: translate(24px, -24px) rotate(5deg); }
+    }
+
+    @keyframes wingFlap {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.35); }
+    }
+
+    @keyframes treeSway {
+      0%, 100% { transform: rotate(-1.8deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+
+    @keyframes leafFall {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translate(-45px, 110px) rotate(140deg); opacity: 0; }
+    }
+
+    @keyframes waterDash {
+      to { stroke-dashoffset: -48; }
+    }
+
+    @keyframes waterDrop {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.9; }
+      80% { opacity: 0.9; }
+      100% { transform: translateY(42px) scale(1.1); opacity: 0; }
+    }
+
+    /* Animasi Karakter Ekspresif */
+    @keyframes charBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes charWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-28deg); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    @keyframes mouthTalk {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1.15); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes popEntrance {
+      0% { opacity: 0; transform: scale(0.88) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); }
+    }
+
+    .anim-sun {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: sunRotate 22s linear infinite;
+    }
+
+    .anim-cloud-1 {
+      animation: cloudMoveSlow 34s linear infinite;
+    }
+
+    .anim-cloud-2 {
+      animation: cloudMoveFast 26s linear infinite;
+      animation-delay: -11s;
+    }
+
+    .anim-butterfly {
+      animation: butterflyFly 6s ease-in-out infinite;
+    }
+
+    .anim-wing {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: wingFlap 0.35s ease-in-out infinite;
+    }
+
+    .anim-tree {
+      transform-origin: bottom center;
+      transform-box: fill-box;
+      animation: treeSway 3.6s ease-in-out infinite;
+    }
+
+    .anim-leaf-1 {
+      animation: leafFall 4.2s ease-in-out infinite;
+    }
+
+    .anim-leaf-2 {
+      animation: leafFall 5s ease-in-out infinite;
+      animation-delay: 1.8s;
+    }
+
+    .anim-water-line {
+      stroke-dasharray: 14 10;
+      animation: waterDash 1.1s linear infinite;
+    }
+
+    .anim-drop-1 {
+      animation: waterDrop 1.3s ease-in infinite;
+    }
+
+    .anim-drop-2 {
+      animation: waterDrop 1.3s ease-in infinite;
+      animation-delay: 0.65s;
+    }
+
+    .anim-char-raka {
+      animation: charBob 2.4s ease-in-out infinite;
+    }
+
+    .anim-char-kakek {
+      animation: charBob 3.1s ease-in-out infinite;
+    }
+
+    .anim-wave {
+      transform-origin: 18px 18px;
+      transform-box: fill-box;
+      animation: charWave 1.1s ease-in-out infinite;
+    }
+
+    .anim-blink {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: eyeBlink 4s infinite;
+    }
+
+    .is-talking .anim-mouth {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: mouthTalk 0.28s ease-in-out infinite;
+    }
+
+    .anim-float {
+      animation: floatGentle 3s ease-in-out infinite;
+    }
+
+    .anim-pop {
+      animation: popEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-pop-delay-1 {
+      opacity: 0;
+      animation: popEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
+
+    .anim-pop-delay-2 {
+      opacity: 0;
+      animation: popEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+    }
+
+    .anim-pop-delay-3 {
+      opacity: 0;
+      animation: popEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+    }
+
+    .video-paused * {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 md:p-6 flex flex-col items-center">
+
+  <!-- Header Identitas Media -->
+  <header class="w-full max-w-5xl mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white/90 backdrop-blur border border-emerald-200 rounded-2xl px-4 py-3 shadow-sm">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-inner shrink-0">
+        <!-- Ikon Video Edukasi -->
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="16" rx="4"></rect>
+          <polygon points="10 9 15 12 10 15 10 9" fill="currentColor"></polygon>
+        </svg>
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Bahasa Indonesia · Kelas 3 SD</span>
+          <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Materi: Kosakata Baru</span>
+        </div>
+        <h1 class="text-lg sm:text-xl md:text-2xl font-bold text-emerald-950 leading-tight mt-0.5">
+          Petualangan Raka di Kebun Kakek
+        </h1>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 self-start sm:self-center">
+      <span id="narrationStatusBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+        <span id="narrationDot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+        <span id="narrationStatusText">Siap Diputar</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Area Utama Pemutar Video Animasi (Tampilan Penuh di Tengah) -->
+  <main class="w-full max-w-5xl flex flex-col gap-3">
+    
+    <!-- Bingkai Layar Video 16:9 -->
+    <div class="bg-slate-900 p-2 sm:p-2.5 rounded-3xl shadow-xl border-4 border-emerald-700/80">
+      <div id="videoStage" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-sky-200 select-none video-paused">
+        
+        <!-- Badge Adegan di Sudut Kiri Atas -->
+        <div class="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-20 flex items-center gap-2">
+          <span id="sceneBadge" class="bg-emerald-700/95 text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-full shadow backdrop-blur-sm">
+            Adegan 1 / 10
+          </span>
+          <span id="sceneCategoryBadge" class="hidden sm:inline-block bg-white/90 text-emerald-900 text-xs font-extrabold px-2.5 py-1 rounded-full shadow-sm">
+            Pembuka
+          </span>
+        </div>
+
+        <!-- Indikator Suara Narator di Sudut Kanan Atas -->
+        <div id="speakingIndicator" class="hidden absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-20 bg-amber-400 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+          Narator Bercerita...
+        </div>
+
+        <!-- Kontainer Dinamis Adegan Animasi -->
+        <div id="sceneContent" class="w-full h-full relative"></div>
+
+        <!-- Overlay Tombol Mulai Besar Saat Awal -->
+        <div id="startOverlay" class="absolute inset-0 z-30 bg-emerald-950/55 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center">
+          <button id="bigPlayBtn" type="button" class="group flex flex-col items-center gap-3 focus:outline-none">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-400 group-hover:bg-amber-300 text-emerald-950 flex items-center justify-center shadow-2xl transition transform group-hover:scale-105 border-4 border-white">
+              <svg class="w-8 h-8 sm:w-10 sm:h-10 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </div>
+            <span class="bg-white/95 text-emerald-950 font-display font-bold text-base sm:text-xl px-5 py-2 rounded-full shadow-lg">
+              Mulai Video Pembelajaran
+            </span>
+          </button>
+        </div>
+
+        <!-- Kotak Subtitle / Teks Narasi Besar di Bagian Bawah Layar -->
+        <div id="subtitleContainer" class="absolute bottom-2 left-2 right-2 sm:bottom-3.5 sm:left-4 sm:right-4 z-20 pointer-events-none">
+          <div class="bg-slate-900/85 backdrop-blur-md text-white px-3.5 py-2 sm:px-5 sm:py-3 rounded-2xl border border-white/15 shadow-lg text-center max-w-3xl mx-auto">
+            <p id="speakerLabel" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-0.5">
+              Narator
+            </p>
+            <p id="subtitleText" class="text-sm sm:text-base md:text-lg font-bold leading-snug tracking-wide">
+              Halo teman-teman! Hari ini kita akan berpetualang bersama Raka di kebun kakek.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Panel Kontrol Pemutar Video -->
+    <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-emerald-200 shadow-sm flex flex-col gap-3">
+      
+      <!-- Bilah Progres Timeline (Bisa Diklik) -->
+      <div class="flex flex-col gap-1">
+        <div id="timelineBar" role="slider" aria-label="Bilah waktu video" tabindex="0" class="w-full h-3 bg-emerald-100 rounded-full overflow-hidden cursor-pointer relative group">
+          <div id="timelineProgress" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-200" style="width: 0%;"></div>
+        </div>
+        <div class="flex justify-between text-xs font-bold text-slate-500">
+          <span id="currentTimeLabel">00:00</span>
+          <span id="sceneTitleMini" class="text-emerald-800 truncate px-2">1. Pembuka & Pengenalan Tokoh</span>
+          <span id="totalTimeLabel">04:30</span>
+        </div>
+      </div>
+
+      <!-- Tombol-Tombol Kontrol Utama -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        
+        <!-- Grup Navigasi & Putar -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="prevBtn" type="button" title="Adegan Sebelumnya" class="p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-sm flex items-center gap-1.5 transition border border-emerald-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <polygon points="19 20 9 12 19 4 19 20" fill="currentColor"></polygon>
+              <line x1="5" y1="19" x2="5" y2="5"></line>
+            </svg>
+            <span class="hidden sm:inline">Sebelumnya</span>
+          </button>
+
+          <button id="playPauseBtn" type="button" class="px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm sm:text-base flex items-center gap-2 shadow-md transition">
+            <svg id="playIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+            <span id="playPauseText">Putar</span>
+          </button>
+
+          <button id="nextBtn" type="button" title="Adegan Berikutnya" class="p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-sm flex items-center gap-1.5 transition border border-emerald-200">
+            <span class="hidden sm:inline">Lanjut</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <polygon points="5 4 15 12 5 20 5 4" fill="currentColor"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+          </button>
+
+          <button id="replayBtn" type="button" title="Ulangi Adegan Ini" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-1.5 transition border border-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span class="hidden md:inline">Ulangi</span>
+          </button>
+        </div>
+
+        <!-- Grup Audio Narasi TTS & Subtitle -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="ttsToggleBtn" type="button" class="px-3 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition border border-amber-300">
+            <svg id="soundOnIcon" class="w-5 h-5 text-amber-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="soundOffIcon" class="w-5 h-5 text-slate-500 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span id="ttsToggleText">Suara Aktif</span>
+          </button>
+
+          <button id="subtitleToggleBtn" type="button" class="px-3 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition border border-sky-300">
+            <span class="font-extrabold">CC</span>
+            <span class="hidden sm:inline" id="subtitleToggleText">Teks Aktif</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * Komponen Ilustrasi SVG Ramah Anak (Raka, Kakek, Latar Kebun, Pohon, Pancuran, Tanaman)
+     */
+    const SVG_ASSETS = {
+      sunAndClouds: `
+        <g class="anim-sun" style="transform-origin: 860px 75px;">
+          <circle cx="860" cy="75" r="36" fill="#FACC15" />
+          <circle cx="860" cy="75" r="28" fill="#FDE047" />
+          <g stroke="#FACC15" stroke-width="5" stroke-linecap="round">
+            <line x1="860" y1="22" x2="860" y2="32" />
+            <line x1="860" y1="118" x2="860" y2="128" />
+            <line x1="807" y1="75" x2="817" y2="75" />
+            <line x1="903" y1="75" x2="913" y2="75" />
+            <line x1="823" y1="38" x2="830" y2="45" />
+            <line x1="890" y1="105" x2="897" y2="112" />
+            <line x1="897" y1="38" x2="890" y2="45" />
+            <line x1="830" y1="105" x2="823" y2="112" />
+          </g>
+        </g>
+        <g class="anim-cloud-1">
+          <path d="M80 85 Q95 60 125 68 Q145 50 172 68 Q195 68 198 88 Q200 105 175 105 L85 105 Q65 105 80 85 Z" fill="#FFFFFF" opacity="0.92"/>
+        </g>
+        <g class="anim-cloud-2">
+          <path d="M50 130 Q62 112 85 118 Q100 104 120 118 Q138 118 140 134 Q142 146 122 146 L55 146 Q40 146 50 130 Z" fill="#FFFFFF" opacity="0.82"/>
+        </g>
+      `,
+      butterfly: (x, y, color = "#F472B6") => `
+        <g transform="translate(${x}, ${y})">
+          <g class="anim-butterfly">
+            <ellipse class="anim-wing" cx="-8" cy="-4" rx="10" ry="7" fill="${color}" stroke="#831843" stroke-width="1.5"/>
+            <ellipse class="anim-wing" cx="8" cy="-4" rx="10" ry="7" fill="${color}" stroke="#831843" stroke-width="1.5"/>
+            <ellipse class="anim-wing" cx="-6" cy="5" rx="7" ry="5" fill="#FBCFE8" stroke="#831843" stroke-width="1.2"/>
+            <ellipse class="anim-wing" cx="6" cy="5" rx="7" ry="5" fill="#FBCFE8" stroke="#831843" stroke-width="1.2"/>
+            <rect x="-2" y="-8" width="4" height="16" rx="2" fill="#4A044E"/>
+          </g>
+        </g>
+      `,
+      raka: (x, y, wave = false) => `
+        <g transform="translate(${x}, ${y})">
+          <g class="anim-char-raka">
+            <!-- Bayangan -->
+            <ellipse cx="45" cy="176" rx="32" ry="8" fill="rgba(0,0,0,0.16)"/>
+            <!-- Kaki & Sepatu -->
+            <rect x="30" y="138" width="11" height="32" rx="5" fill="#1E3A8A"/>
+            <rect x="49" y="138" width="11" height="32" rx="5" fill="#1E3A8A"/>
+            <rect x="26" y="164" width="17" height="10" rx="5" fill="#EF4444"/>
+            <rect x="47" y="164" width="17" height="10" rx="5" fill="#EF4444"/>
+            <!-- Badan Kaos Oranye Cerah -->
+            <rect x="24" y="84" width="42" height="58" rx="14" fill="#F97316" stroke="#9A3412" stroke-width="2"/>
+            <path d="M35 84 L45 96 L55 84" fill="#FED7AA"/>
+            <!-- Tangan Kiri -->
+            <rect x="12" y="90" width="12" height="34" rx="6" fill="#FDBA74" stroke="#9A3412" stroke-width="1.5"/>
+            <!-- Tangan Kanan (Bisa Melambai) -->
+            <g class="${wave ? 'anim-wave' : ''}">
+              <rect x="66" y="${wave ? '64' : '90'}" width="12" height="34" rx="6" fill="#FDBA74" stroke="#9A3412" stroke-width="1.5"/>
+            </g>
+            <!-- Kepala -->
+            <circle cx="45" cy="54" r="30" fill="#FED7AA" stroke="#9A3412" stroke-width="2"/>
+            <!-- Rambut & Topi Petualang -->
+            <path d="M16 48 Q20 20 45 20 Q70 20 74 48 Z" fill="#1E293B"/>
+            <path d="M18 38 Q45 14 72 38 Z" fill="#FACC15" stroke="#854D0E" stroke-width="2"/>
+            <rect x="12" y="35" width="66" height="7" rx="3.5" fill="#EAB308" stroke="#854D0E" stroke-width="1.5"/>
+            <!-- Mata Berkedip -->
+            <g class="anim-blink">
+              <circle cx="35" cy="54" r="4" fill="#1E293B"/>
+              <circle cx="55" cy="54" r="4" fill="#1E293B"/>
+              <circle cx="36.5" cy="52.5" r="1.3" fill="#FFFFFF"/>
+              <circle cx="56.5" cy="52.5" r="1.3" fill="#FFFFFF"/>
+            </g>
+            <!-- Pipi & Mulut -->
+            <circle cx="28" cy="62" r="4" fill="#FDA4AF" opacity="0.7"/>
+            <circle cx="62" cy="62" r="4" fill="#FDA4AF" opacity="0.7"/>
+            <path class="anim-mouth" d="M38 66 Q45 74 52 66" fill="#DC2626" stroke="#7F1D1D" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </g>
+      `,
+      kakek: (x, y) => `
+        <g transform="translate(${x}, ${y})">
+          <g class="anim-char-kakek">
+            <!-- Bayangan -->
+            <ellipse cx="50" cy="192" rx="36" ry="9" fill="rgba(0,0,0,0.16)"/>
+            <!-- Kaki & Sandal -->
+            <rect x="33" y="150" width="12" height="36" rx="5" fill="#475569"/>
+            <rect x="53" y="150" width="12" height="36" rx="5" fill="#475569"/>
+            <rect x="29" y="180" width="18" height="10" rx="5" fill="#78350F"/>
+            <rect x="51" y="180" width="18" height="10" rx="5" fill="#78350F"/>
+            <!-- Badan Kemeja Hijau Toska -->
+            <rect x="25" y="92" width="50" height="64" rx="16" fill="#0D9488" stroke="#115E59" stroke-width="2"/>
+            <line x1="50" y1="92" x2="50" y2="156" stroke="#115E59" stroke-width="2"/>
+            <!-- Tangan -->
+            <rect x="13" y="98" width="12" height="38" rx="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.5"/>
+            <rect x="75" y="98" width="12" height="38" rx="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.5"/>
+            <!-- Kepala -->
+            <circle cx="50" cy="58" r="32" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>
+            <!-- Rambut Putih Kakek -->
+            <path d="M18 52 Q18 24 50 24 Q82 24 82 52 Q76 36 50 36 Q24 36 18 52 Z" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+            <!-- Kacamata Bulat Ramah -->
+            <circle cx="38" cy="58" r="9" fill="rgba(255,255,255,0.45)" stroke="#334155" stroke-width="2.2"/>
+            <circle cx="62" cy="58" r="9" fill="rgba(255,255,255,0.45)" stroke="#334155" stroke-width="2.2"/>
+            <line x1="47" y1="58" x2="53" y2="58" stroke="#334155" stroke-width="2.2"/>
+            <!-- Mata Berkedip -->
+            <g class="anim-blink">
+              <circle cx="38" cy="58" r="3.5" fill="#1E293B"/>
+              <circle cx="62" cy="58" r="3.5" fill="#1E293B"/>
+            </g>
+            <!-- Kumis Putih & Senyum -->
+            <path d="M36 70 Q50 64 64 70" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path class="anim-mouth" d="M43 75 Q50 82 57 75" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+        </g>
+      `
+    };
+
+    /**
+     * Data 10 Adegan Lengkap (Durasi Total 04:30 = 270 detik)
+     */
+    const SCENES = [
+      {
+        id: 1,
+        category: "Pembuka",
+        title: "1. Pembuka & Pengenalan Tokoh",
+        duration: 20,
+        speaker: "Narator",
+        subtitle: "Halo teman-teman kelas 3! Hari ini kita akan berpetualang bersama Raka dan Kakek di kebun yang asri untuk mengenal kosakata baru.",
+        render: () => `
+          <svg viewBox="0 0 960 540" class="w-full h-full">
+            <defs>
+              <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="65%" stop-color="#BAE6FD"/>
+                <stop offset="100%" stop-color="#E0F2FE"/>
+              </linearGradient>
+              <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4ADE80"/>
+                <stop offset="100%" stop-color="#16A34A"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="540" fill="url(#sky1)"/>
+            ${SVG_ASSETS.sunAndClouds}
+            <!-- Bukit & Padang Rumput -->
+            <path d="M0 370 Q240 310 520 365 Q760 410 960 350 L960 540 L0 540 Z" fill="#86EFAC"/>
+            <path d="M0 400 Q320 375 640 405 Q820 420 960 390 L960 540 L0 540 Z" fill="url(#hill1)"/>
+            <!-- Pagar Kayu Kebun -->
+            <g fill="#B45309" stroke="#78350F" stroke-width="2">
+              <rect x="40" y="340" width="18" height="75" rx="4"/>
+              <rect x="105" y="340" width="18" height="75" rx="4"/>
+              <rect x="170" y="340" width="18" height="75" rx="4"/>
+              <rect x="30" y="356" width="170" height="12" rx="3"/>
+              <rect x="30" y="384" width="170" height="12" rx="3"/>
+            </g>
+            <!-- Pohon Latar -->
+            <g class="anim-tree">
+              <rect x="755" y="250" width="26" height="145" rx="6" fill="#78350F"/>
+              <circle cx="768" cy="215" r="68" fill="#22C55E"/>
+              <circle cx="722" cy="235" r="48" fill="#16A34A"/>
+              <circle cx="812" cy="235" r="48" fill="#15803D"/>
+            </g>
+            ${SVG_ASSETS.butterfly(270, 230, "#F472B6")}
+            ${SVG_ASSETS.butterfly(650, 195, "#FACC15")}
+            ${SVG_ASSETS.raka(310, 250, true)}
+            ${SVG_ASSETS.kakek(520, 235)}
+          </svg>
+          <!-- Judul Melayang Cerah -->
+          <div class="absolute top-12 sm:top-14 inset-x-4 flex flex-col items-center text-center pointer-events-none anim-pop">
+            <span class="bg-amber-400 text-amber-950 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full shadow mb-2 border-2 border-white">
+              Bahasa Indonesia · Kelas 3 SD
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl md:text-5xl font-bold text-white drop-shadow-[0_4px_4px_rgba(6,78,59,0.85)] leading-tight">
+              Petualangan Raka di Kebun Kakek
+            </h2>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        category: "Pengertian Materi",
+        title: "2. Pengertian Kosakata Baru",
+        duration: 30,
+        speaker: "Narator",
+        subtitle: "Kosakata baru adalah kata-kata baru yang kita temukan saat membaca buku, mendengar cerita, atau berbincang, yang artinya belum kita ketahui.",
+        render: () => `
+          <svg viewBox="0 0 960 540" class="w-full h-full">
+            <rect width="960" height="540" fill="#E0F2FE"/>
+            ${SVG_ASSETS.sunAndClouds}
+            <path d="M0 410 Q480 370 960 415 L960 540 L0 540 Z" fill="#4ADE80"/>
+            ${SVG_ASSETS.raka(110, 255, false)}
+            ${SVG_ASSETS.kakek(225, 240)}
+          </svg>
+          <!-- Kartu Penjelasan Pengertian -->
+          <div class="absolute inset-0 flex items-center justify-end p-4 sm:p-8 md:p-10 pointer-events-none">
+            <div class="w-full sm:w-[62%] bg-white/95 backdrop-blur border-4 border-sky-400 rounded-3xl p-4 sm:p-6 shadow-2xl anim-pop mb-12 sm:mb-8">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center shrink-0 anim-float">
+                  <svg class="w-10 h-10 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M2 6s4-2 10 0c6-2 10 0 10 0v13s-4-2-10 0c-6-2-10 0-10 0V6z" fill="#FEF3C7"/>
+                    <path d="M12 6v13"/>
+                    <text x="15.5" y="13" font-size="8" font-weight="bold" fill="#D97706" stroke="none">?</text>
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Pengertian Materi</span>
+                  <h2 class="font-display text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 mt-0.5">Apa itu Kosakata Baru?</h2>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base md:text-lg font-bold text-slate-700 leading-relaxed mb-3">
+                <span class="bg-amber-200 text-amber-950 px-2 py-0.5 rounded-lg">Kosakata baru</span> adalah kata-kata yang <strong>belum kita ketahui artinya</strong> ketika pertama kali kita temui.
+              </p>
+              <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm font-bold text-sky-900">
+                <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 flex items-center gap-2">
+                  <span class="text-lg">📖</span> Ditemukan saat membaca cerita
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex items-center gap-2">
+                  <span class="text-lg">👂</span> Didengar saat mengobrol
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        category: "Tujuan Pembelajaran",
+        title: "3. Tujuan Mempelajari Materi",
+        duration: 25,
+        speaker: "Narator",
+        subtitle: "Tujuan mempelajari kosakata baru adalah agar kita mudah memahami isi bacaan, menulis kalimat lebih menarik, dan berbicara dengan tepat.",
+        render: () => `
+          <svg viewBox="0 0 960 540" class="w-full h-full">
+            <rect width="960" height="540" fill="#FEF9C3"/>
+            <circle cx="840" cy="95" r="70" fill="#FDE047" opacity="0.5"/>
+            <path d="M0 425 Q480 390 960 425 L960 540 L0 540 Z" fill="#86EFAC"/>
+            ${SVG_ASSETS.raka(90, 260, false)}
+          </svg>
+          <!-- Kartu 3 Tujuan Pembelajaran -->
+          <div class="absolute inset-0 flex items-center justify-end p-4 sm:p-8 pointer-events-none">
+            <div class="w-full sm:w-[72%] bg-white/95 backdrop-blur border-4 border-amber-400 rounded-3xl p-4 sm:p-6 shadow-2xl mb-12 sm:mb-8 anim-pop">
+              <div class="mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Tujuan Belajar</span>
+                <h2 class="font-display text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 mt-0.5">Mengapa Kita Belajar Kosakata Baru?</h2>
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-2.5 sm:p-3 flex items-center gap-3 anim-pop-delay-1">
+                  <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center font-bold text-lg shrink-0">👀</div>
+                  <div>
+                    <p class="font-extrabold text-sky-950 text-sm sm:text-base">1. Mudah Memahami Isi Bacaan</p>
+                    <p class="text-xs sm:text-sm text-slate-600 font-semibold">Kita langsung mengerti maksud cerita atau buku yang dibaca.</p>
+                  </div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-2.5 sm:p-3 flex items-center gap-3 anim-pop-delay-2">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold text-lg shrink-0">✏️</div>
+                  <div>
+                    <p class="font-extrabold text-emerald-950 text-sm sm:text-base">2. Menulis Kalimat Lebih Menarik</p>
+                    <p class="text-xs sm:text-sm text-slate-600 font-semibold">Pilihan kata kita menjadi lebih kaya saat menulis cerita.</p>
+                  </div>
+                </div>
+                <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-2.5 sm:p-3 flex items-center gap-3 anim-pop-delay-3">
+                  <div class="w-10 h-10 rounded-xl bg-purple-500 text-white flex items-center justify-center font-bold text-lg shrink-0">💬</div>
+                  <div>
+                    <p class="font-extrabold text-purple-950 text-sm sm:text-base">3. Berbicara dengan Kata yang Tepat</p>
+                    <p class="text-xs sm:text-sm text-slate-600 font-semibold">Dapat menyampaikan pendapat kepada orang lain dengan jelas.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        category: "Kosakata 1 · Cerita",
+        title: "4. Konteks Cerita: Rindang",
+        duration: 28,
+        speaker: "Kakek",
+        subtitle: "Wah, udara di bawah pohon mangga ini sejuk sekali ya, Raka! Pohon mangga ini sangat RINDANG.",
+        render: () => `
+          <svg viewBox="0 0 960 540" class="w-full h-full">
+            <rect width="960" height="540" fill="#BAE6FD"/>
+            ${SVG_ASSETS.sunAndClouds}
+            <path d="M0 400 Q480 370 960 405 L960 540 L0 540 Z" fill="#4ADE80"/>
+            <!-- Bayangan Teduh di Tanah -->
+            <ellipse cx="480" cy="435" rx="260" ry="32" fill="#15803D" opacity="0.35"/>
+            <!-- Pohon Mangga Besar dan Rindang -->
+            <g class="anim-tree">
+              <rect x="445" y="210" width="54" height="220" rx="12" fill="#78350F"/>
+              <path d="M455 240 L380 180" stroke="#78350F" stroke-width="18" stroke-linecap="round"/>
+              <path d="M485 240 L565 180" stroke="#78350F" stroke-width="18" stroke-linecap="round"/>
+              <circle cx="472" cy="145" r="130" fill="#16A34A"/>
+              <circle cx="365" cy="175" r="95" fill="#22C55E"/>
+              <circle cx="580" cy="175" r="95" fill="#15803D"/>
+              <circle cx="472" cy="95" r="95" fill="#4ADE80"/>
+              <!-- Buah Mangga -->
+              <ellipse cx="390" cy="205" rx="12" ry="16" fill="#FACC15"/>
+              <ellipse cx="545" cy="195" rx="12" ry="16" fill="#F59E0B"/>
+              <ellipse cx="475" cy="175" rx="12" ry="16" fill="#FACC15"/>
+            </g>
+            <!-- Daun Gugur Melayang -->
+            <ellipse class="anim-leaf-1" cx="370" cy="230" rx="9" ry="5" fill="#22C55E"/>
+            <ellipse class="anim-leaf-2" cx="560" cy="220" rx="9" ry="5" fill="#4ADE80"/>
+            ${SVG_ASSETS.raka(330, 255, false)}
+            ${SVG_ASSETS.kakek(535, 240)}
+          </svg>
+          <!-- Balon Sorotan Kata Baru -->
+          <div class="absolute top-12 left-1/2 -translate-x-1/2 pointer-events-none anim-pop">
+            <div class="bg-white/95 border-4 border-amber-400 px-5 py-2 rounded-2xl shadow-xl text-center">
+              <span class="text-xs font-extrabold text-slate-500 block">Kata Baru Ditemukan:</span>
+              <span class="font-display text-2xl sm:text-3xl font-bold text-amber-600 tracking-wide">RINDANG</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        category: "Kosakata 1 · Penjelasan",
+        title: "5. Kartu Definisi: Rindang",
+        duration: 30,
+        speaker: "Narator",
+        subtitle: "Rindang artinya banyak cabang, ranting, dan daun; lebat dan rimbun. Contoh kalimat: Halaman rumah Asri menjadi rindang karena ditanami pohon mangga.",
+        render: () => `
+          <div class="w-full h-full bg-gradient-to-br from-emerald-100 via-green-50 to-amber-100 flex items-center justify-center p-4 sm:p-8">
+            <div class="w-full max-w-2xl bg-white border-4 border-emerald-500 rounded-3xl p-4 sm:p-6 shadow-2xl mb-12 sm:mb-10 anim-pop">
+              <div class="flex flex-col sm:flex-row items-center gap-4 border-b-2 border-emerald-100 pb-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-emerald-100 flex items-center justify-center shrink-0 border-2 border-emerald-300">
+                  <svg viewBox="0 0 100 100" class="w-16 h-16 anim-tree">
+                    <rect x="44" y="55" width="12" height="34" rx="3" fill="#78350F"/>
+                    <circle cx="50" cy="40" r="28" fill="#16A34A"/>
+                    <circle cx="32" cy="46" r="18" fill="#22C55E"/>
+                    <circle cx="68" cy="46" r="18" fill="#15803D"/>
+                  </svg>
+                </div>
+                <div class="text-center sm:text-left">
+                  <span class="text-xs font-extrabold uppercase tracking-wider bg-amber-300 text-amber-950 px-3 py-0.5 rounded-full">Kosakata Baru 1</span>
+                  <h2 class="font-display text-3xl sm:text-4xl font-bold text-emerald-900 mt-1">RINDANG</h2>
+                  <p class="text-sm sm:text-base md:text-lg font-extrabold text-slate-700 mt-1">
+                    Artinya: <span class="text-emerald-700">Banyak cabang, ranting, dan daun; lebat dan rimbun.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="mt-3 bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 sm:p-4">
+                <p class="text-xs font-extrabold uppercase text-amber-800 mb-1">Contoh Kalimat:</p>
+                <p class="text-sm sm:text-base md:text-lg font-bold text-slate-800">
+                  “Halaman rumah Asri menjadi <span class="bg-amber-300 px-2 py-0.5 rounded-lg text-amber-950">rindang</span> karena ditanami pohon mangga.”
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        category: "Kosakata 2 · Cerita",
+        title: "6. Konteks Cerita: Gemericik",
+        duration: 28,
+        speaker: "Kakek",
+        subtitle: "Coba dengarkan suara air di pancuran bambu ini, Raka. Airnya mengalir jernih dan terdengar GEMERICIK menenangkan.",
+        render: () => `
+          <svg viewBox="0 0 960 540" class="w-full h-full">
+            <rect width="960" height="540" fill="#E0F2FE"/>
+            ${SVG_ASSETS.sunAndClouds}
+            <path d="M0 370 Q480 340 960 375 L960 540 L0 540 Z" fill="#4ADE80"/>
+            <!-- Pancuran Bambu & Kolam Parit -->
+            <rect x="640" y="250" width="24" height="145" rx="6" fill="#65A30D" stroke="#3F6212" stroke-width="2"/>
+            <rect x="570" y="275" width="95" height="18" rx="6" transform="rotate(-12 570 275)" fill="#84CC16" stroke="#3F6212" stroke-width="2"/>
+            <!-- Tetesan Air Pancuran -->
+            <circle class="anim-drop-1" cx="568" cy="295" r="6" fill="#0284C7"/>
+            <circle class="anim-drop-2" cx="564" cy="302" r="5" fill="#38BDF8"/>
+            <!-- Aliran Parit Biru -->
+            <path d="M0 445 Q300 415 580 435 Q770 445 960 425 L960 495 Q750 515 540 495 Q280 475 0 505 Z" fill="#0EA5E9"/>
+            <path class="anim-water-line" d="M30 468 Q300 442 580 460 Q770 470 930 452" stroke="#E0F2FE" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path class="anim-water-line" d="M60 485 Q320 460 590 478 Q780 488 910 472" stroke="#BAE6FD" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Batu-batu Sungai -->
+            <ellipse cx="520" cy="435" rx="22" ry="12" fill="#94A3B8"/>
+            <ellipse cx="625" cy="442" rx="26" ry="13" fill="#64748B"/>
+            ${SVG_ASSETS.raka(230, 235, false)}
+            ${SVG_ASSETS.kakek(385, 220)}
+          </svg>
+          <!-- Balon Sorotan Kata Baru -->
+          <div class="absolute top-12 left-1/2 -translate-x-1/2 pointer-events-none anim-pop">
+            <div class="bg-white/95 border-4 border-sky-400 px-5 py-2 rounded-2xl shadow-xl text-center">
+              <span class="text-xs font-extrabold text-slate-500 block">Kata Baru Ditemukan:</span>
+              <span class="font-display text-2xl sm:text-3xl font-bold text-sky-600 tracking-wide">GEMERICIK</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        category: "Kosakata 2 · Penjelasan",
+        title: "7. Kartu Definisi: Gemericik",
+        duration: 30,
+        speaker: "Narator",
+        subtitle: "Gemericik artinya bunyi air yang mengalir, seperti air pancuran atau sungai kecil. Contoh kalimat: Suara gemericik air sungai membuat suasana desa terasa tenang.",
+        render: () => `
+          <div class="w-full h-full bg-gradient-to-br from-sky-100 via-cyan-50 to-blue-100 flex items-center justify-center p-4 sm:p-8">
+            <div class="w-full max-w-2xl bg-white border-4 border-sky-500 rounded-3xl p-4 sm:p-6 shadow-2xl mb-12 sm:mb-10 anim-pop">
+              <div class="flex flex-col sm:flex-row items-center gap-4 border-b-2 border-sky-100 pb-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-sky-100 flex items-center justify-center shrink-0 border-2 border-sky-300">
+                  <svg viewBox="0 0 100 100" class="w-16 h-16">
+                    <path d="M50 16 C50 16 26 46 26 64 A24 24 0 0 0 74 64 C74 46 50 16 50 16 Z" fill="#0EA5E9"/>
+                    <path class="anim-water-line" d="M20 84 Q50 74 80 84" stroke="#0284C7" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="text-center sm:text-left">
+                  <span class="text-xs font-extrabold uppercase tracking-wider bg-sky-200 text-sky-950 px-3 py-0.5 rounded-full">Kosakata Baru 2</span>
+                  <h2 class="font-display text-3xl sm:text-4xl font-bold text-sky-900 mt-1">GEMERICIK</h2>
+                  <p class="text-sm sm:text-base md:text-lg font-extrabold text-slate-700 mt-1">
+                    Artinya: <span class="text-sky-700">Bunyi air yang mengalir (seperti air pancuran atau sungai kecil).</span>
+                  </p>
+                </div>
+              </div>
+              <div class="mt-3 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 sm:p-4">
+                <p class="text-xs font-extrabold uppercase text-sky-800 mb-1">Contoh Kalimat:</p>
+                <p class="text-sm sm:text-base md:text-lg font-bold text-slate-800">
+                  “Suara <span class="bg-sky-200 px-2 py-0.5 rounded-lg text-sky-950">gemericik</span> air sungai membuat suasana desa terasa tenang.”
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 8,
+        category: "Kosakata 3 · Cerita",
+        title: "8. Konteks Cerita: Subur",
+        duration: 28,
+        speaker: "Kakek",
+        subtitle: "Lihat tanaman tomat dan cabai Kakek, Raka! Daunnya hijau segar dan berbuah banyak karena tanahnya sangat SUBUR.",
+        render: () => `
+          <svg viewBox="0 0 960 540" class="w-full h-full">
+            <rect width="960" height="540" fill="#DCFCE7"/>
+            ${SVG_ASSETS.sunAndClouds}
+            <path d="M0 390 Q480 365 960 395 L960 540 L0 540 Z" fill="#4ADE80"/>
+            <!-- Bedengan Tanah Gembur -->
+            <rect x="480" y="385" width="410" height="65" rx="22" fill="#78350F" stroke="#451A03" stroke-width="2"/>
+            <!-- Tanaman Tomat & Cabai Tumbuh Lebat -->
+            <g class="anim-tree">
+              <rect x="555" y="290" width="10" height="100" fill="#15803D"/>
+              <circle cx="560" cy="295" r="38" fill="#22C55E"/>
+              <circle cx="545" cy="305" r="9" fill="#EF4444"/>
+              <circle cx="575" cy="290" r="9" fill="#EF4444"/>
+            </g>
+            <g class="anim-tree">
+              <rect x="680" y="275" width="12" height="115" fill="#15803D"/>
+              <circle cx="686" cy="280" r="44" fill="#16A34A"/>
+              <circle cx="668" cy="285" r="10" fill="#EF4444"/>
+              <circle cx="702" cy="272" r="10" fill="#F97316"/>
+              <circle cx="688" cy="302" r="9" fill="#EF4444"/>
+            </g>
+            <g class="anim-tree">
+              <rect x="805" y="290" width="10" height="100" fill="#15803D"/>
+              <circle cx="810" cy="295" r="38" fill="#22C55E"/>
+              <circle cx="798" cy="292" r="9" fill="#EF4444"/>
+              <circle cx="822" cy="305" r="9" fill="#EF4444"/>
+            </g>
+            ${SVG_ASSETS.butterfly(630, 205, "#FB923C")}
+            ${SVG_ASSETS.raka(180, 245, false)}
+            ${SVG_ASSETS.kakek(335, 230)}
+          </svg>
+          <!-- Balon Sorotan Kata Baru -->
+          <div class="absolute top-12 left-1/2 -translate-x-1/2 pointer-events-none anim-pop">
+            <div class="bg-white/95 border-4 border-emerald-500 px-5 py-2 rounded-2xl shadow-xl text-center">
+              <span class="text-xs font-extrabold text-slate-500 block">Kata Baru Ditemukan:</span>
+              <span class="font-display text-2xl sm:text-3xl font-bold text-emerald-600 tracking-wide">SUBUR</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 9,
+        category: "Kosakata 3 · Penjelasan",
+        title: "9. Kartu Definisi: Subur",
+        duration: 30,
+        speaker: "Narator",
+        subtitle: "Subur artinya tanah yang banyak mengandung zat makanan untuk tanaman, atau tanaman yang tumbuh dengan baik dan sehat. Contoh kalimat: Tanaman mangga di kebun tumbuh subur dan berbuah manis.",
+        render: () => `
+          <div class="w-full h-full bg-gradient-to-br from-lime-100 via-emerald-50 to-green-100 flex items-center justify-center p-4 sm:p-8">
+            <div class="w-full max-w-2xl bg-white border-4 border-lime-600 rounded-3xl p-4 sm:p-6 shadow-2xl mb-12 sm:mb-10 anim-pop">
+              <div class="flex flex-col sm:flex-row items-center gap-4 border-b-2 border-lime-100 pb-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-lime-100 flex items-center justify-center shrink-0 border-2 border-lime-300">
+                  <svg viewBox="0 0 100 100" class="w-16 h-16 anim-float">
+                    <ellipse cx="50" cy="82" rx="32" ry="10" fill="#78350F"/>
+                    <path d="M50 80 L50 38" stroke="#15803D" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M50 54 Q26 44 26 28 Q46 28 50 54 Z" fill="#22C55E"/>
+                    <path d="M50 46 Q74 36 74 20 Q54 20 50 46 Z" fill="#16A34A"/>
+                  </svg>
+                </div>
+                <div class="text-center sm:text-left">
+                  <span class="text-xs font-extrabold uppercase tracking-wider bg-lime-200 text-lime-950 px-3 py-0.5 rounded-full">Kosakata Baru 3</span>
+                  <h2 class="font-display text-3xl sm:text-4xl font-bold text-lime-900 mt-1">SUBUR</h2>
+                  <p class="text-sm sm:text-base md:text-lg font-extrabold text-slate-700 mt-1">
+                    Artinya: <span class="text-lime-800">Tanah yang bernutrisi bagi tanaman; tanaman yang tumbuh baik dan sehat.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="mt-3 bg-lime-50 border-2 border-lime-200 rounded-2xl p-3 sm:p-4">
+                <p class="text-xs font-extrabold uppercase text-lime-800 mb-1">Contoh Kalimat:</p>
+                <p class="text-sm sm:text-base md:text-lg font-bold text-slate-800">
+                  “Berkat dirawat setiap hari, tanaman di kebun tumbuh <span class="bg-lime-200 px-2 py-0.5 rounded-lg text-lime-950">subur</span> dan berbuah manis.”
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 10,
+        category: "Ringkasan Materi",
+        title: "10. Penutup & Ringkasan Materi",
+        duration: 21,
+        speaker: "Narator",
+        subtitle: "Hebat! Hari ini kita sudah memahami arti dan tujuan belajar kosakata baru, serta mengenal tiga kata baru: rindang, gemericik, dan subur. Sampai jumpa!",
+        render: () => `
+          <div class="w-full h-full bg-gradient-to-br from-emerald-100 via-sky-50 to-amber-100 flex items-center justify-center p-4 sm:p-6">
+            <div class="w-full max-w-4xl bg-white/95 border-4 border-emerald-500 rounded-3xl p-4 sm:p-5 shadow-2xl mb-12 sm:mb-10 anim-pop">
+              <div class="text-center mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-0.5 rounded-full">Rangkuman Pelajaran</span>
+                <h2 class="font-display text-xl sm:text-2xl md:text-3xl font-bold text-emerald-950 mt-0.5">Ringkasan Materi Kosakata Baru</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
+                <!-- Blok 1: Pengertian -->
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 anim-pop-delay-1">
+                  <p class="text-xs font-extrabold uppercase text-sky-700 mb-1">1. Pengertian</p>
+                  <p class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
+                    Kata-kata baru yang ditemukan saat membaca atau mendengar cerita dan belum diketahui artinya.
+                  </p>
+                </div>
+
+                <!-- Blok 2: Tujuan -->
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 anim-pop-delay-2">
+                  <p class="text-xs font-extrabold uppercase text-amber-800 mb-1">2. Tujuan Belajar</p>
+                  <p class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
+                    Memahami isi cerita, menulis kalimat lebih menarik, dan berbicara dengan kata yang tepat.
+                  </p>
+                </div>
+
+                <!-- Blok 3: 3 Kosakata Baru -->
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 anim-pop-delay-3">
+                  <p class="text-xs font-extrabold uppercase text-emerald-800 mb-1">3. Kosakata Hari Ini</p>
+                  <ul class="text-xs sm:text-sm font-bold text-slate-800 space-y-1">
+                    <li>🌳 <span class="text-amber-700">Rindang:</span> berdaun lebat</li>
+                    <li>💧 <span class="text-sky-700">Gemericik:</span> bunyi air mengalir</li>
+                    <li>🌱 <span class="text-emerald-700">Subur:</span> tumbuh baik & sehat</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    /**
+     * State & Logika Pemutar Video Animasi Edukasi
+     */
+    const totalDuration = SCENES.reduce((acc, s) => acc + s.duration, 0);
+    let currentSceneIndex = 0;
+    let sceneElapsed = 0;
+    let isPlaying = false;
+    let ttsEnabled = true;
+    let subtitleEnabled = true;
+    let timerInterval = null;
+    let selectedVoice = null;
+
+    // Elemen DOM
+    const videoStage = document.getElementById("videoStage");
+    const sceneContent = document.getElementById("sceneContent");
+    const sceneBadge = document.getElementById("sceneBadge");
+    const sceneCategoryBadge = document.getElementById("sceneCategoryBadge");
+    const speakerLabel = document.getElementById("speakerLabel");
+    const subtitleText = document.getElementById("subtitleText");
+    const subtitleContainer = document.getElementById("subtitleContainer");
+    const startOverlay = document.getElementById("startOverlay");
+    const speakingIndicator = document.getElementById("speakingIndicator");
+
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const playPauseText = document.getElementById("playPauseText");
+    const bigPlayBtn = document.getElementById("bigPlayBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const ttsToggleBtn = document.getElementById("ttsToggleBtn");
+    const ttsToggleText = document.getElementById("ttsToggleText");
+    const soundOnIcon = document.getElementById("soundOnIcon");
+    const soundOffIcon = document.getElementById("soundOffIcon");
+    const subtitleToggleBtn = document.getElementById("subtitleToggleBtn");
+    const subtitleToggleText = document.getElementById("subtitleToggleText");
+
+    const timelineBar = document.getElementById("timelineBar");
+    const timelineProgress = document.getElementById("timelineProgress");
+    const currentTimeLabel = document.getElementById("currentTimeLabel");
+    const totalTimeLabel = document.getElementById("totalTimeLabel");
+    const sceneTitleMini = document.getElementById("sceneTitleMini");
+
+    const narrationStatusBadge = document.getElementById("narrationStatusBadge");
+    const narrationDot = document.getElementById("narrationDot");
+    const narrationStatusText = document.getElementById("narrationStatusText");
+
+    // Format detik ke MM:SS
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = Math.floor(sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    totalTimeLabel.textContent = formatTime(totalDuration);
+
+    // Muat suara Bahasa Indonesia untuk Web Speech API
+    function initIndonesianVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const pickVoice = () => {
+        const voices = window.speechSynthesis.getVoices();
+        selectedVoice =
+          voices.find((v) => v.lang.toLowerCase().includes("id-id")) ||
+          voices.find((v) => v.lang.toLowerCase().startsWith("id")) ||
+          null;
+      };
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
+
+    // Putar Narasi Suara Bahasa Indonesia
+    function speakNarration(text) {
+      stopSpeech();
+      if (!ttsEnabled || !("speechSynthesis" in window)) return;
+
+      try {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "id-ID";
+        if (selectedVoice) utterance.voice = selectedVoice;
+        utterance.rate = 0.94;
+        utterance.pitch = 1.06;
+
+        utterance.onstart = () => {
+          speakingIndicator.classList.remove("hidden");
+          videoStage.classList.add("is-talking");
+        };
+        utterance.onend = () => {
+          speakingIndicator.classList.add("hidden");
+          videoStage.classList.remove("is-talking");
+        };
+        utterance.onerror = () => {
+          speakingIndicator.classList.add("hidden");
+          videoStage.classList.remove("is-talking");
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        // Abaikan jika browser membatasi audio otomatis
+      }
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      speakingIndicator.classList.add("hidden");
+      videoStage.classList.remove("is-talking");
+    }
+
+    // Muat Adegan tertentu ke Panggung Video
+    function loadScene(index, autoPlay = false) {
+      currentSceneIndex = Math.max(0, Math.min(SCENES.length - 1, index));
+      sceneElapsed = 0;
+      const scene = SCENES[currentSceneIndex];
+
+      sceneContent.innerHTML = scene.render();
+      sceneBadge.textContent = `Adegan ${scene.id} / ${SCENES.length}`;
+      sceneCategoryBadge.textContent = scene.category;
+      speakerLabel.textContent = scene.speaker;
+      subtitleText.textContent = scene.subtitle;
+      sceneTitleMini.textContent = scene.title;
+
+      updateTimelineUI();
+
+      if (autoPlay) {
+        startOverlay.classList.add("hidden");
+        playVideo();
+      } else if (isPlaying) {
+        speakNarration(scene.subtitle);
+      }
+    }
+
+    // Perbarui Bilah Progres & Waktu
+    function updateTimelineUI() {
+      let elapsedBefore = 0;
+      for (let i = 0; i < currentSceneIndex; i++) {
+        elapsedBefore += SCENES[i].duration;
+      }
+      const totalElapsed = Math.min(totalDuration, elapsedBefore + sceneElapsed);
+      const pct = (totalElapsed / totalDuration) * 100;
+
+      timelineProgress.style.width = `${pct}%`;
+      currentTimeLabel.textContent = formatTime(totalElapsed);
+    }
+
+    // Mulai Pemutaran Video
+    function playVideo() {
+      startOverlay.classList.add("hidden");
+      isPlaying = true;
+      videoStage.classList.remove("video-paused");
+
+      playIcon.classList.add("hidden");
+      pauseIcon.classList.remove("hidden");
+      playPauseText.textContent = "Jeda";
+
+      narrationStatusBadge.className = "inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300";
+      narrationDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse";
+      narrationStatusText.textContent = "Sedang Diputar";
+
+      speakNarration(SCENES[currentSceneIndex].subtitle);
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isPlaying) return;
+        sceneElapsed += 0.25;
+        const currentScene = SCENES[currentSceneIndex];
+
+        if (sceneElapsed >= currentScene.duration) {
+          if (currentSceneIndex < SCENES.length - 1) {
+            loadScene(currentSceneIndex + 1, false);
+          } else {
+            pauseVideo(true);
+          }
+        } else {
+          updateTimelineUI();
+        }
+      }, 250);
+    }
+
+    // Jeda Pemutaran Video
+    function pauseVideo(isFinished = false) {
+      isPlaying = false;
+      videoStage.classList.add("video-paused");
+      clearInterval(timerInterval);
+      stopSpeech();
+
+      playIcon.classList.remove("hidden");
+      pauseIcon.classList.add("hidden");
+      playPauseText.textContent = isFinished ? "Putar Ulang" : "Putar";
+
+      narrationStatusBadge.className = "inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300";
+      narrationDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+      narrationStatusText.textContent = isFinished ? "Selesai Menyimak" : "Dijeda";
+    }
+
+    // Event Listeners Tombol Kontrol
+    bigPlayBtn.addEventListener("click", () => {
+      playVideo();
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        pauseVideo(false);
+      } else {
+        if (currentSceneIndex === SCENES.length - 1 && sceneElapsed >= SCENES[currentSceneIndex].duration - 0.5) {
+          loadScene(0, true);
+        } else {
+          playVideo();
+        }
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      const target = currentSceneIndex > 0 ? currentSceneIndex - 1 : 0;
+      loadScene(target, isPlaying);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentSceneIndex < SCENES.length - 1) {
+        loadScene(currentSceneIndex + 1, isPlaying);
+      }
+    });
+
+    replayBtn.addEventListener("click", () => {
+      loadScene(currentSceneIndex, true);
+    });
+
+    ttsToggleBtn.addEventListener("click", () => {
+      ttsEnabled = !ttsEnabled;
+      if (ttsEnabled) {
+        ttsToggleText.textContent = "Suara Aktif";
+        soundOnIcon.classList.remove("hidden");
+        soundOffIcon.classList.add("hidden");
+        ttsToggleBtn.classList.replace("bg-slate-100", "bg-amber-100");
+        if (isPlaying) speakNarration(SCENES[currentSceneIndex].subtitle);
+      } else {
+        ttsToggleText.textContent = "Suara Mati";
+        soundOnIcon.classList.add("hidden");
+        soundOffIcon.classList.remove("hidden");
+        ttsToggleBtn.classList.replace("bg-amber-100", "bg-slate-100");
+        stopSpeech();
+      }
+    });
+
+    subtitleToggleBtn.addEventListener("click", () => {
+      subtitleEnabled = !subtitleEnabled;
+      if (subtitleEnabled) {
+        subtitleContainer.classList.remove("hidden");
+        subtitleToggleText.textContent = "Teks Aktif";
+        subtitleToggleBtn.classList.replace("bg-slate-100", "bg-sky-100");
+      } else {
+        subtitleContainer.classList.add("hidden");
+        subtitleToggleText.textContent = "Teks Sembunyi";
+        subtitleToggleBtn.classList.replace("bg-sky-100", "bg-slate-100");
+      }
+    });
+
+    // Klik Bilah Timeline untuk Melompat ke Waktu Tertentu
+    timelineBar.addEventListener("click", (e) => {
+      const rect = timelineBar.getBoundingClientRect();
+      const clickRatio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const targetTime = clickRatio * totalDuration;
+
+      let acc = 0;
+      for (let i = 0; i < SCENES.length; i++) {
+        if (targetTime <= acc + SCENES[i].duration || i === SCENES.length - 1) {
+          loadScene(i, isPlaying);
+          sceneElapsed = Math.max(0, targetTime - acc);
+          updateTimelineUI();
+          break;
+        }
+        acc += SCENES[i].duration;
+      }
+    });
+
+    // Inisialisasi Awal
+    initIndonesianVoice();
+    loadScene(0, false);
+  </script>
+</body>
+</html>
